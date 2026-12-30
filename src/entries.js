@@ -1,3 +1,5 @@
+import { parseDate } from './date.js';
+
 const SEXES = ['F', 'M'];
 
 /** Catch entry mistakes before they turn into wrong results. */
@@ -13,7 +15,11 @@ export function checkEntries(runners) {
 
     if (!runner.name) problems.push(`bib ${runner.bib}: no name`);
     if (!SEXES.includes(runner.sex)) problems.push(`${who}: sex must be F or M`);
-    if (Number.isNaN(Date.parse(runner.dob))) problems.push(`${who}: bad date of birth`);
+    try {
+      parseDate(runner.dob);
+    } catch {
+      problems.push(`${who}: date of birth must be a real YYYY-MM-DD date`);
+    }
   }
 
   if (problems.length) throw new Error(problems.join('\n'));
