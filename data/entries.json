@@ -1,0 +1,11 @@
+{
+  "race": "Coldharbour 10k",
+  "date": "2027-03-14",
+  "runners": [
+    { "bib": 1, "name": "Nia Prosser", "club": "Ridge Runners", "sex": "F", "dob": "1984-06-02" },
+    { "bib": 2, "name": "Owen Lathe", "sex": "M", "dob": "1999-03-14" },
+    { "bib": 3, "name": "Farah Quill", "club": "Ridge Runners", "sex": "F", "dob": "1967-11-20" },
+    { "bib": 4, "name": "Tom Arkwell", "club": "Vale AC", "sex": "M", "dob": "1971-01-09" },
+    { "bib": 5, "name": "Ivy Brandt", "club": "Vale AC", "sex": "F", "dob": "2003-08-30" }
+  ]
+}
