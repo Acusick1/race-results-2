@@ -2,13 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ageOn, categoryResults, renderCategories } from '../src/categories.js';
 
+const RACE_DAY = '2027-03-14';
+
 test('a runner whose birthday is on race day has turned that age', () => {
   assert.equal(ageOn('1987-03-14', '2027-03-14'), 40);
   assert.equal(ageOn('1987-03-15', '2027-03-14'), 39);
   assert.equal(ageOn('1987-03-13', '2027-03-14'), 40);
 });
 
-const RACE_DAY = '2027-03-14';
+test('a runner born on 29 February turns a year older on 1 March in other years', () => {
+  assert.equal(ageOn('1988-02-29', '2028-02-29'), 40);
+  assert.equal(ageOn('1987-02-28', '2027-02-28'), 40);
+  assert.equal(ageOn('1988-02-29', '2027-02-28'), 38);
+  assert.equal(ageOn('1988-02-29', '2027-03-01'), 39);
+});
+
+test('no finishers means no category section', () => {
+  assert.equal(renderCategories([], RACE_DAY), '');
+});
+
 const runner = (name, sex, dob, position, seconds = position * 100) => ({ name, sex, dob, position, seconds });
 const summary = (categories) =>
   categories.map((c) => [c.sex, c.category, c.runners.map((r) => [r.name, r.categoryPosition])]);
@@ -45,8 +57,13 @@ test('each category lists its top three, sharing positions on equal times', () =
 });
 
 test('runners tied for third place in a category are all listed', () => {
-  const placed = ['A', 'B', 'C', 'D', 'E'].map((name, i) => runner(name, 'M', '1990-01-01', i + 1, [100, 110, 120, 120, 130][i]));
-  placed[3].position = 3;
+  const placed = [
+    runner('A', 'M', '1990-01-01', 1, 100),
+    runner('B', 'M', '1990-01-01', 2, 110),
+    runner('C', 'M', '1990-01-01', 3, 120),
+    runner('D', 'M', '1990-01-01', 3, 120),
+    runner('E', 'M', '1990-01-01', 5, 130),
+  ];
   assert.deepEqual(summary(categoryResults(placed, RACE_DAY)), [
     ['M', 'Senior', [['A', 1], ['B', 2], ['C', 3], ['D', 3]]],
   ]);
