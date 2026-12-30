@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ageOn, categoryResults } from '../src/categories.js';
+import { ageOn, categoryResults, renderCategories } from '../src/categories.js';
 
 test('a runner whose birthday is on race day has turned that age', () => {
   assert.equal(ageOn('1987-03-14', '2027-03-14'), 40);
@@ -50,4 +50,21 @@ test('runners tied for third place in a category are all listed', () => {
   assert.deepEqual(summary(categoryResults(placed, RACE_DAY)), [
     ['M', 'Senior', [['A', 1], ['B', 2], ['C', 3], ['D', 3]]],
   ]);
+});
+
+test('category results print with category and overall positions', () => {
+  const placed = [runner('Nia Prosser', 'F', '1984-06-02', 2, 2465), runner('Owen Lathe', 'M', '1999-03-14', 1, 2292)];
+  assert.equal(
+    renderCategories(placed, RACE_DAY),
+    [
+      '',
+      'Category results',
+      '',
+      'Women V40',
+      '  1. Nia Prosser        41:05  overall 2',
+      '',
+      'Men Senior',
+      '  1. Owen Lathe         38:12  overall 1',
+    ].join('\n'),
+  );
 });

@@ -1,4 +1,5 @@
 import { rank } from './rank.js';
+import { formatTime } from './time.js';
 
 const ymd = (text) => {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
@@ -46,4 +47,17 @@ export function categoryResults(placed, raceDay) {
     }
   }
   return results;
+}
+
+const SEX_TITLES = { F: 'Women', M: 'Men' };
+
+export function renderCategories(placed, raceDay) {
+  const lines = ['', 'Category results'];
+  for (const { sex, category, runners } of categoryResults(placed, raceDay)) {
+    lines.push('', `${SEX_TITLES[sex]} ${category}`);
+    for (const r of runners) {
+      lines.push(`${String(r.categoryPosition).padStart(3)}. ${r.name.padEnd(18)} ${formatTime(r.seconds).padStart(5)}  overall ${r.position}`);
+    }
+  }
+  return lines.join('\n');
 }
